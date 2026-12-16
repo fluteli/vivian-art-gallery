@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>桂芬的繪畫園地｜Vivian's Art Garden</title>
+<meta name="description" content="桂芬 Vivian 的線上畫廊：油畫、素描、色鉛筆與代針筆作品。">
+<meta property="og:title" content="桂芬的繪畫園地">
+<meta property="og:description" content="我熱愛繪畫，與你分享。油畫・素描・色鉛筆・代針筆">
+<meta property="og:image" content="images/artworks/oil-17.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='42' fill='%23b5542d'/%3E%3Ccircle cx='35' cy='38' r='10' fill='%23f3e5d3'/%3E%3Ccircle cx='63' cy='34' r='8' fill='%237d8c5c'/%3E%3Ccircle cx='66' cy='62' r='9' fill='%233e5c76'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;700;900&family=Noto+Sans+TC:wght@400;500;700&family=Cormorant+Garamond:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="#top" aria-label="回到首頁">
+    <span class="brand-mark" aria-hidden="true"></span>
+    <span class="brand-text">桂芬的繪畫園地<small>VIVIAN'S ART GARDEN</small></span>
+  </a>
+  <nav class="topnav" aria-label="主要導覽">
+    <a href="#gallery" data-nav-medium="油畫">油畫</a>
+    <a href="#gallery" data-nav-medium="素描">素描</a>
+    <a href="#gallery" data-nav-medium="色鉛筆">色鉛筆</a>
+    <a href="#gallery" data-nav-medium="代針筆">代針筆</a>
+    <a href="#about">關於我</a>
+  </nav>
+</header>
+
+<main id="top">
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-copy">
+      <p class="hero-eyebrow">花蓮・繪畫・日常裡的光</p>
+      <h1>我熱愛繪畫，<br>與你分享。</h1>
+      <p class="hero-lead">油畫的濃烈、素描的凝視、色鉛筆的溫柔、代針筆的俐落——
+        這裡收藏了桂芬 Vivian 的 <strong id="hero-count">51</strong> 件作品，像一座慢慢逛的花園。</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#gallery">走進畫廊</a>
+        <button class="btn btn-ghost" id="random-btn" type="button">隨機看一幅</button>
+      </div>
+      <dl class="hero-stats" id="hero-stats"></dl>
+    </div>
+    <div class="hero-collage" aria-label="精選作品">
+      <figure class="hero-card hero-card-main">
+        <img src="images/artworks/oil-17.jpg" alt="油畫作品《夏夜》">
+        <figcaption>《夏夜》・油畫</figcaption>
+      </figure>
+      <figure class="hero-card hero-card-a">
+        <img src="images/artworks/oil-18.jpg" alt="油畫作品《戴珍珠耳環的少女》">
+        <figcaption>《戴珍珠耳環的少女》</figcaption>
+      </figure>
+      <figure class="hero-card hero-card-b">
+        <img src="images/artworks/oil-8.jpg" alt="油畫作品《史努比的星空》">
+        <figcaption>《史努比的星空》</figcaption>
+      </figure>
+      <figure class="hero-card hero-card-c">
+        <img src="images/artworks/sketch-18.jpg" alt="素描作品《愛因斯坦》">
+        <figcaption>《愛因斯坦》・素描</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- Medium rooms -->
+  <section class="rooms" aria-label="依媒材逛畫廊">
+    <h2 class="section-title"><span>四間展覽室</span></h2>
+    <div class="room-grid" id="room-grid"></div>
+  </section>
+
+  <!-- Gallery -->
+  <section class="gallery-section" id="gallery">
+    <h2 class="section-title"><span>全部作品</span></h2>
+
+    <div class="controls">
+      <div class="chips" id="medium-chips" role="group" aria-label="媒材篩選"></div>
+      <div class="controls-row">
+        <label class="search-box">
+          <span aria-hidden="true">⌕</span>
+          <input type="search" id="search-input" placeholder="搜尋作品名稱，例如：星空、石虎…" aria-label="搜尋作品">
+        </label>
+        <div class="chips chips-small" id="tag-chips" role="group" aria-label="主題篩選"></div>
+        <label class="sort-box">
+          排序
+          <select id="sort-select" aria-label="排序方式">
+            <option value="new">最新在前</option>
+            <option value="old">最早在前</option>
+            <option value="title">依名稱</option>
+          </select>
+        </label>
+      </div>
+      <p class="result-count" id="result-count" aria-live="polite"></p>
+    </div>
+
+    <div class="masonry" id="masonry"></div>
+    <p class="empty" id="empty" hidden>找不到符合的作品，換個關鍵字或清除篩選試試。</p>
+  </section>
+
+  <!-- Timeline -->
+  <section class="timeline-section" aria-label="創作年表">
+    <h2 class="section-title"><span>創作足跡</span></h2>
+    <div class="timeline" id="timeline"></div>
+  </section>
+
+  <!-- About -->
+  <section class="about" id="about">
+    <div class="about-photo">
+      <img src="images/about.jpg" alt="桂芬 Vivian 與史努比家族的合照">
+    </div>
+    <div class="about-copy">
+      <p class="hero-eyebrow">關於我</p>
+      <h2>Hello, I'm Vivian 桂芬</h2>
+      <p>我熱愛繪畫～與你分享。</p>
+      <p>從人像素描的專注凝視，到油畫裡的星空與風景，再到色鉛筆的柔和色彩，
+        每一幅畫都記錄了某個時刻的心情。謝謝你走進這座繪畫園地，慢慢看，不用趕路。</p>
+      <ul class="about-facts">
+        <li><strong>所在地</strong>花蓮市</li>
+        <li><strong>媒材</strong>油畫・素描・色鉛筆・代針筆</li>
+        <li><strong>舊站</strong><a href="https://fluteli.github.io/" target="_blank" rel="noopener">fluteli.github.io</a></li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <p class="footer-title">桂芬的繪畫園地</p>
+  <p>油畫・素描・色鉛筆・代針筆　｜　花蓮市</p>
+  <p class="footer-small">© <span id="year"></span> Vivian 桂芬・作品照片版權屬作者所有</p>
+</footer>
+
+<!-- Lightbox -->
+<div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="作品放大檢視">
+  <button class="lb-btn lb-close" id="lb-close" type="button" aria-label="關閉">✕</button>
+  <button class="lb-btn lb-prev" id="lb-prev" type="button" aria-label="上一件">‹</button>
+  <figure class="lb-figure">
+    <img id="lb-img" src="" alt="">
+    <figcaption class="lb-caption">
+      <h3 id="lb-title"></h3>
+      <p id="lb-meta"></p>
+      <p id="lb-tags" class="lb-tags"></p>
+    </figcaption>
+  </figure>
+  <button class="lb-btn lb-next" id="lb-next" type="button" aria-label="下一件">›</button>
+  <p class="lb-counter" id="lb-counter"></p>
+</div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
