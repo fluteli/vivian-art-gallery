@@ -77,6 +77,11 @@
     visible.sort(function (a, b) {
       if (state.sort === "old") return (a.date || "").localeCompare(b.date || "");
       if (state.sort === "title") return a.title.localeCompare(b.title, "zh-Hant");
+      // Default ("newest first"): newly added works (pinned) always lead the
+      // gallery on the home page, newest addition first, then by artwork date.
+      var pa = a.pinned ? 1 : 0, pb = b.pinned ? 1 : 0;
+      if (pa !== pb) return pb - pa;
+      if (pa && pb) return (b.addedAt || "").localeCompare(a.addedAt || "");
       return (b.date || "").localeCompare(a.date || "");
     });
     $("masonry").innerHTML = visible.map(function (a, i) {
@@ -85,6 +90,7 @@
         '<span class="thumb"><img src="' + esc(a.image) + '" alt="' + esc(a.medium) +
         "作品《" + esc(a.title) + '》" loading="lazy"></span>' +
         '<span class="art-meta"><span class="art-badge badge-' + esc(a.mediumSlug) + '">' + esc(a.medium) + "</span>" +
+        (a.pinned ? '<span class="art-badge badge-new">新作</span>' : "") +
         "<h3>《" + esc(a.title) + "》</h3>" +
         "<p>" + esc(a.date || "") + ((a.tags && a.tags.length) ? "・" + esc(a.tags.join("、")) : "") + "</p>" +
         "</span></button>";

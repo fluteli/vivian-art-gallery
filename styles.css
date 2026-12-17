@@ -166,6 +166,7 @@ h1,h2,h3{font-family:"Noto Serif TC","Songti TC",serif; line-height:1.3}
 }
 .badge-oil{background:var(--clay)} .badge-sketch{background:var(--night)}
 .badge-color-pencil{background:var(--sage)} .badge-technical-pen{background:#5c4a72}
+.badge-new{background:#c99700; margin-left:6px}
 .empty{text-align:center; color:var(--ink-soft); padding:44px 0}
 
 /* timeline */

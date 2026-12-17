@@ -19,6 +19,7 @@
 1. 把照片放進 `images/artworks/`（建議寬度至少 1200px，JPG）。
 2. 在 `artworks.json` 加一筆資料（id 不可重複，medium 填 油畫/素描/色鉛筆/代針筆，
    mediumSlug 對應 oil/sketch/color-pencil/technical-pen）。
+   新作品加上 `"pinned": true` 和 `"addedAt": "YYYY-MM-DD"`，就會排在首頁作品列表最前面並顯示「新作」標籤。
 3. 執行 `python3 sync_data.py`。
 4. 重新上架（push 到 GitHub，GitHub Pages 會自動更新）。
 
