@@ -1,5 +1,39 @@
 [
   {
+    "id": "oil.20",
+    "title": "夢裡也有你們",
+    "medium": "油畫",
+    "mediumSlug": "oil",
+    "tags": [
+      "綜合"
+    ],
+    "date": "2026-10-03",
+    "year": 2026,
+    "image": "images/artworks/oil-20.jpg",
+    "pinned": true,
+    "addedAt": "2026-12-17",
+    "description": "",
+    "bytes": 42041,
+    "sha256": "0ca30d2f16cc71a0207551afe75d69673c6a1c7b1e0e7effa3a348001f755549"
+  },
+  {
+    "id": "oil.19",
+    "title": "小白與小乖",
+    "medium": "油畫",
+    "mediumSlug": "oil",
+    "tags": [
+      "動物"
+    ],
+    "date": "2026-09-03",
+    "year": 2026,
+    "image": "images/artworks/oil-19.jpg",
+    "pinned": true,
+    "addedAt": "2026-12-17",
+    "description": "",
+    "bytes": 34527,
+    "sha256": "2e55454e9b83e50c3a41d25825103bf2ccf01f40b3c922ced71129238c3b4cc3"
+  },
+  {
     "id": "oil.18",
     "title": "戴珍珠耳環的少女",
     "medium": "油畫",
