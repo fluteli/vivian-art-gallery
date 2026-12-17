@@ -3,7 +3,7 @@
   var artworks = window.ARTWORKS || [];
   var MEDIUMS = ["全部", "油畫", "素描", "色鉛筆", "代針筆"];
   var ROOM_INFO = {
-    "油畫": { cover: "oil.17", desc: "濃烈的色彩與光影，星空、風景與故事都在這裡。" },
+    "油畫": { cover: "oil.15", desc: "濃烈的色彩與光影，星空、風景與故事都在這裡。" },
     "素描": { cover: "sketch.18", desc: "黑白之間的凝視，人物神情一筆一筆浮現。" },
     "色鉛筆": { cover: "color-pencil.5", desc: "柔和細膩的色彩，像午後的光落在紙上。" },
     "代針筆": { cover: "technical-pen.3", desc: "俐落的線條，勾勒小動物與想像的世界。" }
